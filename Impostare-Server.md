@@ -22,8 +22,10 @@ To check if is working istead of iptables
 ```
 ssh-keygen
 
-### On your machine
-### cat ~/.ssh/id_rsa.pub 
+### execute following On your machine
+cat ~/.ssh/id_rsa.pub 
+
+### go back to your remote machine
 
 vi /root/.ssh/authorized_keys
 
@@ -34,10 +36,10 @@ cd /etc
 git apply /tmp/sshd.patch
 rcsshd restart 
 and reconnect using port 1022
-```
 
-# Additional ssh settings to make spammers unhappy
 ```
+### Additional ssh settings to make spammers unhappy
+
 https://nullprogram.com/blog/2019/03/22
 ```
 
