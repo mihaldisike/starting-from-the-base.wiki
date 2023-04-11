@@ -36,6 +36,10 @@ rcsshd restart
 and reconnect using port 1022
 ```
 
+#Additional ssh settings to make spammers unhappy
+```
+https://nullprogram.com/blog/2019/03/22/
+
 # SSH client only
 ```
 We still have a good number of older machine who still use older now deprecated ssh encription scheme
