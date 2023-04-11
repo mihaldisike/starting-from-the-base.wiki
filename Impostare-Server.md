@@ -41,7 +41,7 @@ and reconnect using port 1022
 ### Additional ssh settings to make spammers unhappy
 
 https://nullprogram.com/blog/2019/03/22
-```
+
 
 # SSH client only
 ```
