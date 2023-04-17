@@ -16,6 +16,8 @@ php
 
 
 
+
+
 test to see if directory is secure
 <?php
 $dir    = '/';
@@ -24,3 +26,5 @@ $files1 = scandir($dir);
 print_r($files1);
 
 echo file_get_contents("/etc/passwd");
+
+mount --bind /usr/share/zoneinfo/ usr/share/zoneinfo/ to fix php new code that may fail
