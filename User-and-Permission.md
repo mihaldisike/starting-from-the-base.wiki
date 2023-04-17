@@ -15,6 +15,7 @@ chroot
 php  
 
 test to see if directory is secure
+
 <?php
 $dir    = '/';
 $files1 = scandir($dir);
