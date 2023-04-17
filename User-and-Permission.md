@@ -14,10 +14,6 @@ username
 chroot
 php  
 
-
-
-
-
 test to see if directory is secure
 <?php
 $dir    = '/';
