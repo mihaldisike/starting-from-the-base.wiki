@@ -24,6 +24,12 @@ $files1 = scandir($dir);
 print_r($files1);
 
 echo file_get_contents("/etc/passwd");
-
-mount --bind /usr/share/zoneinfo/ usr/share/zoneinfo/ to fix php new code that may fail
 ```
+php to use the timezone uses the systems file, and having chroot tweaks can give php access to such file, after applying chroot you can fix the situation with this command line
+mount --bind /usr/share/zoneinfo/ usr/share/zoneinfo/ 
+
+example php function that crushes
+```php
+echo strtotime("now") . "\n"; 
+```                                                                                                                                                                  
+                               
