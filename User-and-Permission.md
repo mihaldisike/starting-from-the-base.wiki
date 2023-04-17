@@ -16,7 +16,8 @@ php
 
 test to see if directory is secure
 
-```<?php
+```
+<?php
 $dir    = '/';
 $files1 = scandir($dir);
 
