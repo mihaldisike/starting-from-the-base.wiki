@@ -9,3 +9,5 @@
 [[User and Permission]]
 
 [[Htpassword tweak and issue]]
+
+[[PHP Ini issue]]
