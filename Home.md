@@ -11,3 +11,5 @@
 [[Htpassword tweak and issue]]
 
 [[PHP Ini issue]]
+
+[[Download file from server to local]]
