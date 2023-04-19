@@ -141,7 +141,7 @@ chmod +x /tmp/mariadb.sh
 /tmp/mariadb.sh
 ```
 
-### now create the first user if needed https://s22.trott.pw/dev_wiki/index.php?title=MySQL_Create_User
+### now create the first user if needed https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql
 
 # NGINX
 Remember for a server to increase the worker and max open file (check the file for info)
