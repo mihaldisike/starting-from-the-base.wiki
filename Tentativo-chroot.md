@@ -2,6 +2,10 @@ https://github.com/dublinbranch/serverConfig/blob/master/chrootMe
 
 zypper in docker to start
 
+
+
+
+
 creating a directory named docker in srv folder
 ns346607:/srv/docker # mkdir suse1 && cd suse1
 ns346607:/srv/docker/suse1 # docker pull opensuse/tumbleweed
