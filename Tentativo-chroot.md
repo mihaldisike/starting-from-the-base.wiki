@@ -47,3 +47,7 @@ Se 'adesso' non è un errore di digitazione si può usare command-not-found per 
 ns346607:/srv/www # cd pomoshub.com/
 ns346607:/srv/www/pomoshub.com # wget 
 
+ricorda di buttare dentro php
+
+
+
