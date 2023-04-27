@@ -17,7 +17,7 @@ RETURN REPLACE(SUBSTRING(SUBSTRING_INDEX(str, delim, pos),
        delim, '');
 
 
-/* script for backup purposes 
+#script for backup purposes 
 #!/bin/bash
 user="root"
 #pass="-p blablabla"
