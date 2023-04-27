@@ -4,7 +4,7 @@ if the database exists locally, it can be transferred with the scp line
 https://github.com/dublinbranch/serverConfig/blob/master/myBackup.sh
 
 
-<?php
+```mysql
 ALTER TABLE `admin1CodesAscii`
 
 ADD `country` char(2) COLLATE 'ascii_general_ci' NOT NULL FIRST,
@@ -15,8 +15,9 @@ RETURNS VARCHAR(255)
 RETURN REPLACE(SUBSTRING(SUBSTRING_INDEX(str, delim, pos),
        CHAR_LENGTH(SUBSTRING_INDEX(str, delim, pos-1)) + 1),
        delim, '');
+```
 
-
+```nginx sh
 #script for backup purposes 
 #!/bin/bash
 user="root"
@@ -70,3 +71,5 @@ find /srv/backup/mysql/ -mtime +5 -delete
 UPDATE admin1CodesAscii SET 
 country = SPLIT_STRING(code, '.', 1),
 admin1 = SPLIT_STRING(code, '.', 2);
+
+```
