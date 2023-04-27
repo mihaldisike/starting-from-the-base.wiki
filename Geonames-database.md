@@ -4,10 +4,10 @@ if the database exists locally, it can be transferred with the scp line. First m
 https://github.com/dublinbranch/serverConfig/blob/master/myBackup.sh
 
 use this command to upload database schema
-find . -type f -name "*schema*" -print0 | xargs -0 -n1 -P4 sh -c 'cat $0 | mysql -u username -puserpassword! geonames '
+```find . -type f -name "*schema*" -print0 | xargs -0 -n1 -P4 sh -c 'cat $0 | mysql -u username -puserpassword! geonames '```
 
 then use this command to upload database data
-find . -type f -name "*data*" -print0 | xargs -0 -n1 -P4 sh -c 'cat $0 | mysql -u username -puserpassword! geonames '
+```find . -type f -name "*data*" -print0 | xargs -0 -n1 -P4 sh -c 'cat $0 | mysql -u username -puserpassword! geonames '```
 
 
 ```nginx sh
