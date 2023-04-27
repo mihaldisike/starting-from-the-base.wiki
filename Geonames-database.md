@@ -12,7 +12,8 @@ then use this command to upload database data
 ```
 find . -type f -name "*data*" -print0 | xargs -0 -n1 -P4 sh -c 'cat $0 | mysql -u username -puserpassword! geonames '
 ```
-Codice sh da eseguire per fare il backup
+sh executable to create backup
+remember that 
 
 ```nginx sh
 #script for backup purposes 
@@ -36,6 +37,7 @@ for db in       dbname ; do
 
   #events
   #echo "events-$db"
+#here remember that | xz -6 -T 4 > is for compression, remove if you dont need to use compression
   mysqldump -u $user $pass -h $host --no-tablespaces --no-create-db --no-create-info --no-data --events --routines --triggers --skip-opt $db > $path/$db.events.sql
 
   # backup all items as separate files
