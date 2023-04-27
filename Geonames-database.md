@@ -1,21 +1,14 @@
 First import database from geonames.org
 
-if the database exists locally, it can be transferred with the scp line
+if the database exists locally, it can be transferred with the scp line. First make backup following this script belows, if link is not available then see reference bellow:
 https://github.com/dublinbranch/serverConfig/blob/master/myBackup.sh
 
+use this command to upload database schema
+find . -type f -name "*schema*" -print0 | xargs -0 -n1 -P4 sh -c 'cat $0 | mysql -u username -puserpassword! geonames '
 
-```mysql
-ALTER TABLE `admin1CodesAscii`
+then use this command to upload database data
+find . -type f -name "*data*" -print0 | xargs -0 -n1 -P4 sh -c 'cat $0 | mysql -u username -puserpassword! geonames '
 
-ADD `country` char(2) COLLATE 'ascii_general_ci' NOT NULL FIRST,
-ADD `admin1` char(12) COLLATE 'ascii_general_ci' NOT NULL AFTER `country`;
-
-CREATE FUNCTION SPLIT_STRING(str VARCHAR(255), delim VARCHAR(12), pos INT)
-RETURNS VARCHAR(255)
-RETURN REPLACE(SUBSTRING(SUBSTRING_INDEX(str, delim, pos),
-       CHAR_LENGTH(SUBSTRING_INDEX(str, delim, pos-1)) + 1),
-       delim, '');
-```
 
 ```nginx sh
 #script for backup purposes 
@@ -72,4 +65,18 @@ UPDATE admin1CodesAscii SET
 country = SPLIT_STRING(code, '.', 1),
 admin1 = SPLIT_STRING(code, '.', 2);
 
+```
+
+Extra code - to make enbetter genonames
+```mysql
+ALTER TABLE `admin1CodesAscii`
+
+ADD `country` char(2) COLLATE 'ascii_general_ci' NOT NULL FIRST,
+ADD `admin1` char(12) COLLATE 'ascii_general_ci' NOT NULL AFTER `country`;
+
+CREATE FUNCTION SPLIT_STRING(str VARCHAR(255), delim VARCHAR(12), pos INT)
+RETURNS VARCHAR(255)
+RETURN REPLACE(SUBSTRING(SUBSTRING_INDEX(str, delim, pos),
+       CHAR_LENGTH(SUBSTRING_INDEX(str, delim, pos-1)) + 1),
+       delim, '');
 ```
