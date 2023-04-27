@@ -4,13 +4,15 @@ if the database exists locally, it can be transferred with the scp line. First m
 https://github.com/dublinbranch/serverConfig/blob/master/myBackup.sh
 
 use this command to upload database schema
-```sh
-find . -type f -name "*schema*" -print0 | xargs -0 -n1 -P4 sh -c 'cat $0 | mysql -u username -puserpassword! geonames '```
+```
+find . -type f -name "*schema*" -print0 | xargs -0 -n1 -P4 sh -c 'cat $0 | mysql -u username -puserpassword! geonames '
+```
 
 then use this command to upload database data
-```sh
-find . -type f -name "*data*" -print0 | xargs -0 -n1 -P4 sh -c 'cat $0 | mysql -u username -puserpassword! geonames '```
-
+```
+find . -type f -name "*data*" -print0 | xargs -0 -n1 -P4 sh -c 'cat $0 | mysql -u username -puserpassword! geonames '
+```
+Codice sh da eseguire per fare il backup
 
 ```nginx sh
 #script for backup purposes 
@@ -28,7 +30,7 @@ path="/srv/backup/mysql/$dat"
 mkdir -p "$path"
 
 #in for db change database names here
-for db in       i6927493_wp1 ingsm2023 fabenefa_wp505 magiskGestionale magiskAuxiliary mysql SCCE_Common SCCE_Optimization turboProp ; do
+for db in       dbname ; do
   tables=$(mysql -u $user $pass -h $host --batch -N -e "select table_name from information_schema.tables where table_type='BASE TABLE' and table_schema='$db';")
   views=$(mysql -u $user $pass -h $host --batch -N -e "select table_name from information_schema.tables where table_type='VIEW' and table_schema='$db';")
 
