@@ -6,40 +6,12 @@ zypper in docker to start
 
 
 
-creating a directory named docker in srv folder
-ns346607:/srv/docker # mkdir suse1 && cd suse1
-ns346607:/srv/docker/suse1 # docker pull opensuse/tumbleweed
-Using default tag: latest
-Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
-ns346607:/srv/docker/suse1 # rcdocker start
-ns346607:/srv/docker/suse1 # docker pull opensuse/tumbleweed
-Using default tag: latest
-latest: Pulling from opensuse/tumbleweed
-92d7f49a86fd: Pull complete                                                                                                                           |
-Digest: sha256:5048baa52e6305b8f2b2251e123e9b98e6ce809868c88c5c84fc77e306e7404a
-Status: Downloaded newer image for opensuse/tumbleweed:latest
-docker.io/opensuse/tumbleweed:latest
-ns346607:/srv/docker/suse1 # 
-
 
 collegamento chroot
-ns346607:/srv/docker/suse1 #  mount --bind /srv/www/pom^Csrv/docker/suse1/srv/www                                                                     |
-ns346607:/srv/docker/suse1 # cd ..
-ns346607:/srv/docker # cd ..
-ns346607:/srv # cd www/
-ns346607:/srv/www # ll
-totale 252
-drwxr-xr-x 1 root    root      18 19 apr 15.59 9001
-drwxr-xr-x 1 root    root       0 15 mar  2022 cgi-bin
-drwxr-xr-x 1 root    root      16 19 apr 11.11 htdocs
-drwxr-xr-x 1 root    root      22 19 apr 15.38 letssl
--rw-r--r-- 1 root    root      53 19 apr 15.48 .pleaseDMIHTHOP
-drwxr-xr-x 1 inuvolo users     20 18 apr 15.07 thebase
--rw-r--r-- 1 root    root  250265 19 apr 15.31 thebase.tar.gz
-ns346607:/srv/www # mkdir pomoshub.com
-ns346607:/srv/www # questa cartella può esser ovunque, la metto quea per comodità dei backup                                                          |
-Se 'questa' non è un errore di digitazione si può usare command-not-found per trovare il pacchetto che lo contiene, come ad esempio:
-    cnf questa
+#ns346607:/srv/docker/suse1 #  mount --bind /srv/www/pom^Csrv/docker/suse1/srv/www                                                                      # mkdir sitoweb.com
+# questa cartella può esser ovunque, la metto qua (/srv/ww/) per comodità dei backup                                                     |
+#Se 'questa' non è un errore di digitazione si può usare command-not-found per trovare il pacchetto che lo contiene, come ad esempio:
+#    cnf questa
 ns346607:/srv/www #  mount --bind /srv/www/pomoshub.com /srv/docker/suse1/srv/www/                                                                    
 ns346607:/srv/www # adesso la ho collegata DENTRO al chroot ok 
 Se 'adesso' non è un errore di digitazione si può usare command-not-found per trovare il pacchetto che lo contiene, come ad esempio:
