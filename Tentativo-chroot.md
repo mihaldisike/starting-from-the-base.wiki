@@ -83,3 +83,70 @@ mount --bind /home/roy/www/ /home/roy/suse/stable/home/roy/www/
 
 you can copy the already docker folder incase you need to add a new site, but its better to use the rsync command
 rsync -r -u -pog -t -a -H --stats --progress  suse1 suse2
+
+
+
+
+MagnificooooOOOooOOoooOooOOO
+
+To limit the bandwith
+
+--bwlimit=5000 (kb, so is 5MegaBYTE / 40MegaBit)
+
+
+Normal "usage" over ssh
+
+ rsync -r -u -pog -t -a -H --stats  -e ssh /home/bak/ root@s3.chameleon.ad:/home/bak
+
+:;-r
+recursive
+:;-u
+update only if we have a more recent version
+:;-pog
+ permission
+ owner
+ group
+keep permission (chmod) and ownership (chown) (usually breaks if moving between server)
+
+:;--delete
+Delete on the remote if is missing in the source (else is left)
+
+
+You can use to speed things up on high latency connection
+ ls /the/main/folder| parallel -v -j6 rsync -raz --progress {} myserver.com:/srv/mail/{}
+
+
+=Fix Corrupted remote file=
+ -Pa --checksum --inplace --no-whole-file
+
+
+=Skippa Ricopiare=
+==Ma meglio ancora==
+ --update 
+Questo controlla e aggiorna solo file in cui la copia è più vecchia dell'originale
+
+ --partial
+Continua file interrotti
+
+==In casi estremi==
+ --ignore-existing
+
+=Skippa Alcuni==
+ rsync --progress -rv --include="*/" --include="*.jpg" --include="*.png" --exclude="*"
+Nota il --include="*/"  altrimenti se sotto dir le salta
+
+To exclude folder spam --exclude or create  a file and 
+
+ $ vim exclude-list.txt
+ file1.txt
+ dir3/file4.txt
+and
+ --exclude-from 'exclude-list.txt'
+
+=Cancella file remoti=
+ --delete
+
+=No chown=
+Normally you backup with -a which add chown, disable with
+ --no-o --no-g
+Or https://serverfault.com/a/364753
