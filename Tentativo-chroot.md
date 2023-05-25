@@ -81,4 +81,5 @@ chroot .
 mount --bind /home/roy/www/ /home/roy/suse/stable/home/roy/www/
 
 
-
+you can copy the already docker folder incase you need to add a new site, but its better to use the rsync command
+rsync -r -u -pog -t -a -H --stats --progress  suse1 suse2
