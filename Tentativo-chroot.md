@@ -71,6 +71,36 @@ echo "127.0.0.1       localhost" > /etc/hosts
 screen -dRR suse1
 chroot .
 
+#additional settings inside chroot
+
+zypper -n in git
+
+#commit 
+
+zypper -n install php8 php8-bcmath php8-devel php8-dom php8-fpm composer php8-opcache php8-mbstring php8-fileinfo php8-curl php8-mysql php8-soap php8-shmop php8-tidy php8-intl php8-gd php8-gettext php8-gmp
+
+vi /etc/php8/fpm/php-fpm.d/www.conf 
+# things to modify
+$phpfpm_tweak = <<<EOD
+[9001]
+user = wwwrun
+group = www
+
+listen = 127.0.0.1:9001
+
+pm = dynamic
+
+pm.max_children = 5
+
+pm.start_servers = 2
+
+pm.min_spare_servers = 1
+
+pm.max_spare_servers = 3
+EOD;
+
+
+
 
     to bind mount to access external folder
 
