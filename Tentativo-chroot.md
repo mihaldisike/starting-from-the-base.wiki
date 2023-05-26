@@ -71,6 +71,24 @@ pm.min_spare_servers = 1
 pm.max_spare_servers = 3
 EOD;
 
+cat << EOF > suse3/etc/php8/fpm/php-fpm.d/www.conf 
+> [9001]
+> 
+> user = wwwrun
+> group = www
+> 
+> listen = 127.0.0.1:9001
+> 
+> pm = dynamic
+> 
+> pm.max_children = 5
+> 
+> pm.start_servers = 2
+> 
+> pm.min_spare_servers = 1
+> 
+> pm.max_spare_servers = 3
+> EOF
 
 
 
