@@ -5,7 +5,10 @@ then execute the program
 
 Server info
 If you need to to have a synchronised folder you can download with wget and execute the program on the command line
-./sync.... to launch program
+
+```./sync....``` 
+
+press tab to autocomplete (i shouldnt tell you this but lets assume you dont know) to launch program
 
 once launched open a new tab of command line and use the sample command below
 
