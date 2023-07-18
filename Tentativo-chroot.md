@@ -90,6 +90,22 @@ cat << EOF > suse3/etc/php8/fpm/php-fpm.d/www.conf
 > pm.max_spare_servers = 3
 > EOF
 
+##$number = your current php number
+##remember To then install php inside chroot and after setting the above create a file in /etc/nginx/php900$number 
+##copy and paste this code
+location ~ \.php$ {
+    include fastcgi_params;
+    fastcgi_index  index.php;
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    #try files $uri =404;
+    fastcgi_pass 127.0.0.1:900$number;
+}
+index index.php;
+
+##after that, inside the chroot of your newly added site, use code below to start php process
+php-fpm -F
+
+#rebind if not seeing the files in www folder
 
 
     to bind mount to access external folder
@@ -100,6 +116,7 @@ cat << EOF > suse3/etc/php8/fpm/php-fpm.d/www.conf
 
 mount --bind /home/roy/www/ /home/roy/suse/stable/home/roy/www/
 
+---------------------------------------------------
 
 you can copy the already docker folder incase you need to add a new site, but its better to use the rsync command
 rsync -r -u -pog -t -a -H --stats --progress  suse1 suse2
