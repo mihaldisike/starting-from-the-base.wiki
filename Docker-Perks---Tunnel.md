@@ -41,3 +41,16 @@ firewall-cmd --zone=public --permanent --add-port=3306/tcp
 success
 localhost:/var/lib/mysql # firewall-cmd --reload
 success
+
+now another phenom that may make you sleep at 01.00am is that you simply have to force nginx to listen to the remote address and not to the proxy address - because if you don't it will 
+read command below - we are just forcing nginx through location to listen to remote address
+location / {
+
+                proxy_pass http://127.0.0.1:8000;
+
+            proxy_set_header Host            $host;
+            proxy_set_header X-Forwarded-For $remote_addr;
+            add_header       X-Upstream      $upstream_addr;
+        }
+
+
