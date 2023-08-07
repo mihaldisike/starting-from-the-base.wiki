@@ -29,3 +29,8 @@ server{
                 proxy_pass http://127.0.0.1:8000;
 
         }
+
+
+if you are trying to connect the vm to your local pc mysql db, remember mysql for security reasons is forced to listen only to the local environment so  
+add the follow command in vi /etc/my.cnf 
+bind-adrress = 0.0.0.0
