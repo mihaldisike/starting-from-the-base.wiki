@@ -34,3 +34,10 @@ server{
 if you are trying to connect the vm to your local pc mysql db, remember mysql for security reasons is forced to listen only to the local environment so  
 add the follow command in vi /etc/my.cnf 
 bind-adrress = 0.0.0.0
+
+remember to enable mysql through the firewall if you dont want Roy to get angry
+modo carino!
+firewall-cmd --zone=public --permanent --add-port=3306/tcp
+success
+localhost:/var/lib/mysql # firewall-cmd --reload
+success
