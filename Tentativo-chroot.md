@@ -95,6 +95,7 @@ cat << EOF > suse3/etc/php8/fpm/php-fpm.d/www.conf
 ##$number = your current php number
 ##remember To then install php inside chroot and after setting the above create a file in /etc/nginx/php900$number 
 ##copy and paste this code
+
 ```
 location ~ \.php$ {
     include fastcgi_params;
@@ -104,7 +105,6 @@ location ~ \.php$ {
     fastcgi_pass 127.0.0.1:900$number;
 }
 index index.php;
-
 ```
 
 ##after that, inside the chroot of your newly added site, use code below to start php process
