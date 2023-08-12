@@ -24,6 +24,7 @@ ricorda di buttare dentro php
 
 https://earthly.dev/blog/chroot/
 
+```
 zypper in docker
 rcdocker start
 docker pull opensuse/tumbleweed
@@ -70,6 +71,7 @@ pm.min_spare_servers = 1
 
 pm.max_spare_servers = 3
 EOD;
+```
 
 cat << EOF > suse3/etc/php8/fpm/php-fpm.d/www.conf 
 > [9001]
