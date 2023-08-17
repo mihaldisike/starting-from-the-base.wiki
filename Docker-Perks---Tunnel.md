@@ -53,12 +53,14 @@ location / {
             add_header       X-Upstream      $upstream_addr;
         }
 remove all docker containers
+
 ```
 docker rm -f $(docker ps -aq)
 ```
 
 
 remove all docker containers
+
 $
 docker rmi -f $(docker images -aq)
 $
