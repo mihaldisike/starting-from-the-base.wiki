@@ -10,6 +10,8 @@
 
 [[Htpassword tweak and issue]]
 
+[[QT Installation]]
+
 [[PHP Ini issue]]
 
 [[Download file from server to local]]
@@ -25,3 +27,4 @@
 [[Unlocked Port forwarding power and Bitwarden Local install]]
 
 [[Docker Perks - Tunnel]]
+
