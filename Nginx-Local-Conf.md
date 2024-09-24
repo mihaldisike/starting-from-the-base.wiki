@@ -1,46 +1,24 @@
-server{
-    {{{HTTP_LISTEN_BLOCK}}}
+     server {
+        listen *:80;
+        server_name domain.local;
+        root /srv/www/domainlocation;
+        include /etc/nginx/php;
+        access_log /var/log/nginx/domain.log postdata;
+        error_log /var/log/nginx/domain.err;
 
-    server_name {{{SERVER_NAME}}};
+        client_max_body_size 60M;
 
-    {{{FORCED_SSL}}}
+        location ~ /ajax {
+                add_header Access-Control-Allow-Origin *;
+                proxy_pass http://127.0.0.1:8081$request_uri;
+        }
 
-    root {{{ROOT_FOLDER}}};
-    index index.html index.php;
+        location ~ \.php$ {
+            try_files $uri =404;
+            fastcgi_pass   127.0.0.1:9000;
+            fastcgi_index  index.php;
+            fastcgi_param  SCRIPT_FILENAME $document_root$fastcgi_script_name;
+            include        fastcgi_params;
+        }
 
-    {{{HTACCESS}}}
-
-    location ~ \.php$ {
-        include fastcgi_params;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-        fastcgi_pass {{CONTAINER_IP}}:9000;
     }
-
-    location / {
-        try_files $uri $uri/ /index.php?$args;
-        index  index.html index.htm index.php;
-    }
-
-    location /xmlrpc.php {
-        deny all;
-        access_log off;
-        log_not_found off;
-    }
-
-    location ~ /\.well-known(.*)$ {
-        root /srv/www/letssl;
-        autoindex off;
-        expires 1s;
-        auth_basic off;
-    }
-
-    client_max_body_size 20M;
-
-    include /etc/nginx/disableSendingSensitiveInfo;
-    include /etc/nginx/staticCache;
-
-    access_log /var/log/nginx/{{{DOMAIN}}}.log;
-    error_log /var/log/nginx/{{{DOMAIN}}}.err;
-    
-    {{{SSL_BLOCK}}}
-}
