@@ -10,7 +10,7 @@ $("#join").on('submit', function (e) {
                     dataType: 'json',
                     contentType: false,
                     processData: false,
-                    data: $("#tthekjoin").serialize(),
+                    data: $("#join").serialize(),
                     success: function (data) {
                         if (data.error) {
                             errorHandler2(data);
