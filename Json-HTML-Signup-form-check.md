@@ -2,7 +2,7 @@ At the end of a control on the server side, there was no response to call out th
 Therefore its important to remember that the alternate response is important to process data, get accurate results and fire up the correct functions. 
 
 Practically: see the code bellow
-$("#tthekjoin").on('submit', function (e) {
+$("#join").on('submit', function (e) {
                 e.preventDefault();
                 $.ajax({
                     type: 'POST',
