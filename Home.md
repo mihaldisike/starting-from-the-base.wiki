@@ -1,3 +1,7 @@
+[[Nginx Local Conf]]
+
+[[Nginx Online Conf]]
+
 [[Salt and pepper]]
 
 [[Json HTML Signup form check]]
