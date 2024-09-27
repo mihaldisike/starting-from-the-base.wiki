@@ -1,3 +1,5 @@
+[[Basic Wordpress Setup Process]]
+
 [[Nginx Local Conf]]
 
 [[Nginx Online Conf]]
