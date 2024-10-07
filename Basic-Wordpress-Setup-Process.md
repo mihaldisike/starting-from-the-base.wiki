@@ -74,9 +74,3 @@ rcnginx reload
 rcnginx restart
 
 ```
-
-For overriding an exist file
-rsync --progress -r -u -pog -t -a -H --stats wp-content -e ssh  root@host.simonacanni.it:/srv/www/esteticadiarianna.it/html/
-
-server.simonacanni.it
-rsync --progress -r -u -pog -t -a -H --stats wp-content -e ssh  root@host.simonacanni.it:/srv/www/lecosedivaleria.it/html/
