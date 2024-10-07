@@ -1,5 +1,7 @@
 [[Basic Wordpress Setup Process]]
 
+[[Install Davinci on Tumbleweed]]
+
 [[Nginx Local Conf]]
 
 [[Nginx Online Conf]]
