@@ -50,64 +50,15 @@ kate /etc/nginx/vhost.d/websitename.conf
 
 Adapt sample
 
+For Local Machine
+
 ```
-server {
-    listen 80;
-    server_name example.com www.example.com;
-    root /var/www/html;
-    index index.php index.html index.htm;
+https://github.com/mihaldisike/starting-from-the-base/wiki/Nginx-Local-Conf
+```
 
-    # Access and error logs
-    access_log /var/log/nginx/wordpress_access.log;
-    error_log /var/log/nginx/wordpress_error.log;
-
-    # Handle .php files
-    location ~ \.php$ {
-        include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/var/run/php/php7.4-fpm.sock; # Adjust the PHP version as needed
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-        include fastcgi_params;
-    }
-
-    # Handle static files
-    location / {
-        try_files $uri $uri/ /index.php?$args;
-    }
-
-    # Deny access to hidden files
-    location ~ /\. {
-        deny all;
-    }
-
-    # Deny access to XML-RPC
-    location = /xmlrpc.php {
-        deny all;
-    }
-
-    # Cache static files for 30 days
-    location ~* \.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|otf|eot)$ {
-        expires 30d;
-        add_header Pragma public;
-        add_header Cache-Control "public, must-revalidate, proxy-revalidate";
-    }
-
-    # Security headers
-    add_header X-Frame-Options "SAMEORIGIN";
-    add_header X-XSS-Protection "1; mode=block";
-    add_header X-Content-Type-Options "nosniff";
-
-    # Enable Gzip compression
-    gzip on;
-    gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
-    gzip_proxied any;
-    gzip_vary on;
-
-    # Ensure HTTPS (optional, if using SSL/TLS)
-    # listen 443 ssl;
-    # ssl_certificate /path/to/your/certificate.crt;
-    # ssl_certificate_key /path/to/your/private.key;
-    # include snippets/ssl-params.conf;
-}
+For Online Machine
+```
+https://github.com/mihaldisike/starting-from-the-base/wiki/Nginx-Online-Conf
 ```
 
 after adapting nginx file ensure you conf file is worrking properly with below command 
